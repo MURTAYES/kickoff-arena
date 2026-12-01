@@ -5,7 +5,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import GsapVideoScrubber from "../test/GsapVideoScrubber";
+import GsapVideoScrubber from "./GsapVideoScrubber";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const VIEW = { once: true, margin: "-90px" } as const;
