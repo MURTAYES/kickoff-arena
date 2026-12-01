@@ -9,11 +9,13 @@
 // as a real /owner route (full page load) for direct visits and bookmarks.
 
 import { useCallback, useLayoutEffect, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import LandingPage from "./LandingPage";
-import GuestView from "./GuestView";
-import OwnerView from "./OwnerView";
 import SafeView from "./SafeView";
 import { VIEW_READY_EVENT } from "@/lib/boot";
+
+const GuestView = dynamic(() => import("./GuestView"));
+const OwnerView = dynamic(() => import("./OwnerView"));
 
 type View = "landing" | "guest" | "owner";
 
