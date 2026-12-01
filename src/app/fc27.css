@@ -1,0 +1,222 @@
+/* ============================================================
+   KickOff Arena — "FC27 AUTHENTIC" global layer (design.md)
+   Authentic EA SPORTS FC 27 site assets + tokens:
+   fonts are the REAL files served by ea.com (vendored in
+   public/fonts/), colors pixel-sampled from the reference
+   screenshots. Landing page only — owner/guest keep their
+   existing tokens in theme.css.
+   ============================================================ */
+
+/* ---------- the real FC27 fonts (ea.com/fonts/fc-27/fonts.css) ---------- */
+@font-face {
+  font-family: cruyffsansregular;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/CruyffSansCondensed-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: cruyffsanscondensed;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/CruyffSansCondensed-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: cruyffsansexpanded;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/CruyffSansExpanded-Heavy.woff2") format("woff2");
+}
+@font-face {
+  font-family: "ElectronicArtsText";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ElectronicArtsText-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "ElectronicArtsText";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ElectronicArtsText-Bold.woff2") format("woff2");
+}
+
+/* ---------- FC27 tokens (see design.md §2) ---------- */
+:root {
+  --fc-green: #07f468;
+  --fc-green-hover: #0ab751;
+  --fc-green-soft: #1cf575;
+  --fc-green-pale: #97fcc1;
+  --fc-bg: #151616;
+  --fc-black: #0c0c0c;
+  --fc-band: #3f403f;
+  --fc-footer: #2a2b2a;
+  --fc-header: #171a29;
+  --fc-ink: #e7e7e3;
+  --fc-ink-dim: #afafaf;
+  --fc-ink-faint: #8c8d8a;
+  --fc-line: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- typography voices (site fc-27_font_tokens, verbatim) ---------- */
+.fc-display {
+  font-family: cruyffsansexpanded, "ElectronicArtsText", var(--font-bengali), sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 120%;
+}
+.fc-head {
+  font-family: cruyffsansregular, "ElectronicArtsText", var(--font-bengali), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  line-height: 120%;
+}
+.fc-med {
+  font-family: cruyffsanscondensed, cruyffsansregular, "ElectronicArtsText", sans-serif;
+  font-weight: 500;
+}
+
+/* FC27 eyebrow — condensed caps kicker with short green rule (site label) */
+.fc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: cruyffsansregular, "ElectronicArtsText", sans-serif;
+  font-weight: 400;
+  font-size: 0.82rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  line-height: 120%;
+  color: var(--fc-green);
+}
+.fc-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 3px;
+  background: var(--fc-green);
+  flex-shrink: 0;
+}
+/* dark variant for use ON the green band (must be a sibling class, not a
+   Tailwind utility override — unlayered CSS beats layered utilities) */
+.fc-eyebrow-dark {
+  color: var(--fc-black);
+}
+.fc-eyebrow-dark::before {
+  background: var(--fc-black);
+}
+
+/* ---------- buttons (FC27: flat fill, 4px radius, bold label) ---------- */
+.btn-fc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  font-family: "ElectronicArtsText", cruyffsanscondensed, sans-serif;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-fc:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* solid green — the "Sign in / Buy Now" button */
+.btn-fc-solid {
+  background: var(--fc-green);
+  color: var(--fc-black);
+  border: 1px solid var(--fc-green);
+}
+.btn-fc-solid:hover:not(:disabled) {
+  background: var(--fc-green-hover);
+  border-color: var(--fc-green-hover);
+}
+.btn-fc-solid:active:not(:disabled) {
+  background: #09a04b;
+}
+
+/* outline — the "Learn More" button */
+.btn-fc-outline {
+  background: transparent;
+  color: var(--fc-ink);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+.btn-fc-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+.btn-fc-outline:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* dark-on-green band button */
+.btn-fc-dark {
+  background: var(--fc-black);
+  color: #fff;
+  border: 1px solid var(--fc-black);
+}
+.btn-fc-dark:hover:not(:disabled) {
+  background: #232423;
+  border-color: #232423;
+}
+.btn-fc-dark:active:not(:disabled) {
+  background: #2e2f2e;
+}
+
+/* focus ring — EA focus green */
+.btn-fc:focus-visible {
+  outline: 2px solid var(--fc-green);
+  outline-offset: 2px;
+}
+
+/* ---------- facet slices (flat solid greens, never gradients) ---------- */
+.fc-facet {
+  position: absolute;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 12%, 78% 100%, 0 88%);
+}
+
+/* ---------- shared full-page blurred backdrop ----------
+   One pre-blurred, pre-darkened night-turf photo (public/landing-bg.jpg)
+   fixed behind a view; text + cards float on translucent panels above it
+   (the FC27 reference pattern). Used by the landing AND the book page.
+   Blur is baked into the asset — zero runtime filter cost. First child
+   of the page root; every later section paints above it. */
+.fc-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fc-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08); /* hide soft edges from the baked blur */
+}
+.fc-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 12, 0.38) 0%,
+    rgba(12, 12, 12, 0.52) 42%,
+    rgba(12, 12, 12, 0.72) 100%
+  );
+}
+
+/* ---------- FC27 page roots ----------
+   ElectronicArtsText is the site's body voice; the landing uses .fc27-page,
+   the book page uses .fc27-guest (same tokens, denser UI). */
+.fc27-page,
+.fc27-guest {
+  color: var(--fc-ink);
+  font-family: "ElectronicArtsText", var(--font-bengali), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}

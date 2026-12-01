@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Single-venue MVP: one settings row
+model Settings {
+  id             String @id @default("main")
+  turfName       String
+  location       String
+  tagline        String
+  ownerEmail     String
+  ownerPassword  String // salt:scrypt hash
+  ownerPhone     String
+  authSecret     String
+  advanceEnabled Boolean @default(true)
+  advancePercent Int     @default(30) // 0-100
+  gatewayFeePct  Float   @default(2)  // % on digital collections
+  taxPct         Float   @default(15) // Bangladesh VAT, included in quoted price
+  openHour       Int     @default(6)
+  closeHour      Int     @default(23)
+  floorPrice     Int     @default(700)
+  ceilingPrice   Int     @default(3000)
+}
+
+// Base pricing + operating hours per day of week (0=Sun .. 6=Sat)
+model SlotConfig {
+  id         String @id @default(cuid())
+  dayOfWeek  Int  @unique
+  openHour   Int
+  closeHour  Int
+  basePrice  Int
+  floorPrice Int
+  ceilingPrice Int
+  slotMins   Int    @default(60)
+}
+
+// One booking transaction (may cover multiple consecutive slots)
+model Booking {
+  id             String    @id @default(cuid())
+  ref            String    @unique // human-facing Booking ID e.g. KA-8F3K2Q
+  date           String // YYYY-MM-DD (IST, service date)
+  guestName      String
+  guestPhone     String
+  guestEmail     String?
+  totalQuoted    Int
+  amountPaid     Int       @default(0)
+  pendingBalance Int       @default(0)
+  paymentMethod  String    @default("") // UPI | WALLET | CARD | CASH | POS
+  channel        String    @default("ONLINE") // ONLINE | WALKIN | MAINTENANCE
+  status         String // PENDING | CONFIRMED | CANCELLED | MAINTENANCE
+  advanceOnly    Boolean   @default(false)
+  multipliers    String? // JSON: per-slot snapshot of M_time/M_demand/M_lead/M_weather
+  slotsSummary   String? // human readable, kept after cancellation e.g. "18:00-20:00"
+  expiresAt      DateTime? // 7-minute hold TTL (PENDING only)
+  refundNote     String?
+  createdAt      DateTime  @default(now())
+  confirmedAt    DateTime?
+  slots          BookingSlot[]
+}
+
+// Physical slot inventory. Unique per (date, startMin) guards double-booking.
+model BookingSlot {
+  id           String  @id @default(cuid())
+  bookingId    String
+  booking      Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  date         String
+  startMin     Int // minutes from midnight IST (e.g. 1080 = 18:00)
+  durationMins Int     @default(60)
+  basePrice    Int
+  price        Int
+
+  @@unique([date, startMin])
+}
+
+// CA-enforced expense buckets: RUNNING | MANAGING | UPGRADE
+model Expense {
+  id          String   @id @default(cuid())
+  date        String // YYYY-MM-DD
+  category    String
+  title       String
+  notes       String?
+  amount      Float
+  taxAmount   Float    @default(0)
+  vendorName  String?
+  vendorTaxId String?
+  paymentMode String   @default("BANK") // BANK | CASH | CARD
+  assetClass  String? // for UPGRADE (CapEx)
+  usefulLife  Int? // years
+  annualDep   Float? // amount / usefulLife
+  receiptName String?
+  receiptData String? // small data URL
+  fromTemplate String? // template title if auto-generated
+  createdAt   DateTime @default(now())
+}
+
+// Monthly recurring expense templates (auto-populate on the 1st)
+model RecurringTemplate {
+  id          String  @id @default(cuid())
+  title       String
+  category    String
+  amount      Float
+  taxAmount   Float   @default(0)
+  vendorName  String?
+  vendorTaxId String?
+  paymentMode String  @default("BANK")
+  assetClass  String?
+  usefulLife  Int?
+  active      Boolean @default(true)
+  lastApplied String? // "YYYY-MM"
+  createdAt   DateTime @default(now())
+}
+
+// Weather forecast cache polled "every 3 hours" for turf coordinates
+model WeatherCache {
+  date      String   @id // YYYY-MM-DD
+  rainProb  Int // %
+  tempC     Int
+  condition String
+  updatedAt DateTime @default(now())
+}
+
+// Admin-pinned price for a specific slot on a specific date.
+// Beats the dynamic formula until removed (shows as "Admin set" badge).
+model SlotOverride {
+  id      String @id @default(cuid())
+  date    String // YYYY-MM-DD
+  startMin Int
+  price   Int
+  note    String?
+
+  @@unique([date, startMin])
+}
+
+// Food Corner catalogue: drinks, food and merchandise sold at the venue.
+model CanteenItem {
+  id        String  @id @default(cuid())
+  name      String
+  category  String // DRINK | FOOD | MERCH
+  emoji     String  @default("🍽️")
+  costPrice Float // what the venue pays (CoGS per unit)
+  salePrice Float // menu price
+  stock     Int     @default(-1) // -1 = unlimited
+  active    Boolean @default(true)
+  createdAt DateTime @default(now())
+  sales     CanteenSaleLine[]
+}
+
+// One POS transaction at the food corner counter.
+model CanteenSale {
+  id            String   @id @default(cuid())
+  ref           String   @unique // FC-XXXXXX
+  date          String // YYYY-MM-DD (BST service date)
+  lines         CanteenSaleLine[]
+  total         Float // sum of salePrice × qty
+  cost          Float // sum of costPrice × qty
+  profit        Float // total − cost
+  paymentMethod String   @default("CASH") // CASH | BKASH | NAGAD | CARD
+  soldBy        String   @default("admin")
+  createdAt     DateTime @default(now())
+}
+
+model CanteenSaleLine {
+  id        String      @id @default(cuid())
+  saleId    String
+  sale      CanteenSale @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  itemId    String
+  item      CanteenItem @relation(fields: [itemId], references: [id])
+  name      String // snapshot
+  qty       Int
+  salePrice Float // snapshot per unit
+  costPrice Float // snapshot per unit
+}

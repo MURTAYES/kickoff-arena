@@ -1,0 +1,308 @@
+/* FC27 AUTHENTIC landing page extras (design.md).
+   Loaded via LandingPage.tsx — scoped to the landing.
+   The MATCH NIGHT HUD block below is intentionally UNTOUCHED:
+   it styles the 3D match scene overlay, which stays as-is. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Landing page root — FC27 canvas is the FULL-PAGE BLURRED BACKDROP
+   (user direction: one blurry photo behind the whole landing, text + cards
+   float on translucent panels above it — the EA FC 27 reference pattern).
+   The .fc-bg / .fc27-page classes now live in fc27.css (shared with the
+   book page); the root itself stays transparent so the fixed layer shows. */
+.fc27-page {
+  position: relative;
+}
+
+/* Marquee strip */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll hint bob */
+.bob {
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ============================================================
+   MATCH NIGHT HUD — FC27 score bug, GOAL banner, flash
+   (rendered by the WebGL scene layer; surfaced in the FC27 design
+   system — navy #171A29 chip, hairline border, 4px radius,
+   Cruyff Sans type, signature-green accents)
+   ============================================================ */
+
+/* live scoreboard panel — the FC27 broadcast score bug */
+.match-scoreboard {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  z-index: 5;
+  background: rgba(23, 26, 41, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f2f5fb;
+  border-radius: 4px;
+  padding: 5px 9px 6px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+  transform: scale(0.76);
+  transform-origin: bottom right;
+  opacity: 0;
+  animation: sb-in 0.7s ease-out 2.1s forwards;
+}
+@keyframes sb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(0.76) translateY(0);
+  }
+}
+@media (min-width: 768px) {
+  .match-scoreboard {
+    right: 16px;
+    top: 76px;
+    bottom: auto;
+    padding: 7px 11px 8px;
+    transform: scale(0.88);
+    transform-origin: top right;
+    animation-name: sb-in-md;
+  }
+}
+@keyframes sb-in-md {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(0.88) translateY(0);
+  }
+}
+
+.sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sb-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff4d8d;
+}
+.sb-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ff2e7a;
+  box-shadow: 0 0 8px #ff2e7a;
+  animation: sb-blink 1.1s steps(2, start) infinite;
+}
+@keyframes sb-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.sb-clock {
+  font-family: cruyffsanscondensed, "ElectronicArtsText", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(242, 245, 251, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+.sb-row {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: cruyffsanscondensed, "ElectronicArtsText", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sb-kit {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+}
+.sb-score {
+  font-family: cruyffsanscondensed, "ElectronicArtsText", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #f2f5fb;
+  font-variant-numeric: tabular-nums;
+  animation: sb-pop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes sb-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.35);
+    filter: drop-shadow(0 0 10px rgba(7, 244, 104, 0.8));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* GOAL! banner — the scorer's club colour, FC27 poster style */
+.goal-banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-size: clamp(44px, 9vw, 96px);
+  line-height: 1;
+  pointer-events: none;
+  animation: goal-pop 2s cubic-bezier(0.2, 1.4, 0.3, 1) forwards;
+  text-shadow: 0 8px 0 rgba(12, 12, 12, 0.45);
+}
+.goal-banner.gb-home {
+  color: #07f468;
+}
+.goal-banner.gb-away {
+  color: #f2f4f8;
+}
+@keyframes goal-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-6deg);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12) rotate(2deg);
+  }
+  22% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -58%) scale(1.04);
+  }
+}
+
+/* white flash when a goal lands */
+.goal-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, rgba(242, 245, 251, 0.95) 0%, rgba(242, 245, 251, 0) 58%);
+  animation: goal-flash 0.9s ease-out forwards;
+}
+@keyframes goal-flash {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Interactive layer — FC27 nav links (flat green underline)
+   ============================================================ */
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--fc-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover {
+  color: var(--fc-green);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* soft green light-source in the dark hero (single allowed ambience) */
+.hero-glow {
+  background: radial-gradient(58% 52% at 68% 8%, rgba(7, 244, 104, 0.10), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .bob {
+    animation: none !important;
+  }
+  .match-scoreboard {
+    opacity: 1;
+    animation: none !important;
+  }
+  .sb-dot {
+    animation: none !important;
+  }
+  .goal-banner,
+  .goal-flash {
+    animation: none !important;
+    display: none;
+  }
+  .nav-link::after,
+  .marquee-track:hover {
+    transition: none !important;
+  }
+}

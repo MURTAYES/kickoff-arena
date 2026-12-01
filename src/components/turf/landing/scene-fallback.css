@@ -1,0 +1,96 @@
+/* CSS-only floodlit stadium — the zero-WebGL hero backdrop.
+   Rendered whenever the 3D scene can't run (blocked GPU, old browser,
+   scene crash). Pure CSS so it can never throw. Backdrop is TRANSPARENT
+   so the pitch + beams float seamlessly on the dark Matchday Noir hero
+   canvas — matching the transparent WebGL scene. */
+
+.scene-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(85% 70% at 50% -10%, rgba(164, 218, 46, 0.12) 0%, rgba(164, 218, 46, 0) 60%),
+    radial-gradient(120% 90% at 50% 112%, rgba(125, 206, 10, 0.20) 0%, rgba(125, 206, 10, 0) 55%),
+    radial-gradient(55% 42% at 16% 32%, rgba(240, 36, 117, 0.10) 0%, rgba(240, 36, 117, 0) 70%);
+}
+
+/* floodlight beams */
+.sf-beam {
+  position: absolute;
+  top: -18%;
+  width: 46%;
+  height: 95%;
+  filter: blur(26px);
+  opacity: 0.28;
+  transform-origin: 50% 0;
+  animation: sf-sway 9s ease-in-out infinite alternate;
+}
+.sf-beam--l {
+  left: -6%;
+  background: linear-gradient(200deg, rgba(214, 236, 255, 0.8) 0%, rgba(190, 214, 255, 0.24) 42%, rgba(190, 214, 255, 0) 74%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+}
+.sf-beam--r {
+  right: -6%;
+  background: linear-gradient(160deg, rgba(214, 236, 255, 0.8) 0%, rgba(190, 214, 255, 0.24) 42%, rgba(190, 214, 255, 0) 74%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  animation-delay: -4.5s;
+}
+@keyframes sf-sway {
+  from { transform: rotate(-3.5deg); opacity: 0.24; }
+  to   { transform: rotate(3.5deg);  opacity: 0.36; }
+}
+
+/* floodlight towers */
+.sf-tower {
+  display: none; /* open-pitch look: no stadium structures */
+}
+
+/* perspective pitch stripes, lit lime under the floodlights */
+.sf-pitch {
+  position: absolute;
+  inset-inline: -22%;
+  bottom: -6%;
+  height: 46%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(125, 206, 10, 0.22) 0 64px,
+    rgba(164, 218, 46, 0.30) 64px 128px
+  );
+  transform: perspective(560px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 34%);
+}
+
+/* centre circle etched on the pitch */
+.sf-ring {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 300px;
+  height: 120px;
+  border: 3px solid rgba(242, 245, 251, 0.28);
+  border-radius: 50%;
+  transform: translateX(-50%) perspective(560px) rotateX(58deg);
+}
+
+/* drifting glow blobs for depth */
+.sf-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(46px);
+  opacity: 0.3;
+  animation: sf-drift 13s ease-in-out infinite alternate;
+}
+.sf-blob--a { width: 300px; height: 300px; left: -80px; top: 24%; background: #f02475; }
+.sf-blob--b { width: 340px; height: 340px; right: -100px; top: 8%; background: #7dce0a; animation-delay: -6s; }
+@keyframes sf-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(40px, 26px, 0) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-beam, .sf-tower, .sf-blob { animation: none; }
+}

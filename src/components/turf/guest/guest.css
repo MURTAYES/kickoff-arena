@@ -1,0 +1,781 @@
+/* Book-a-slot page — component-scoped styles, "FC27 AUTHENTIC" edition.
+   Kept out of globals.css on purpose (stale dev chunk); imported by GuestView.tsx.
+   Design language = the EA SPORTS FC 27 reference already running on the
+   landing: flat near-black translucent panels over one blurred night-turf
+   backdrop, signature green #07f468, Cruyff/ElectronicArtsText type voices,
+   4px radii, hairline borders, NO gradients. Pink #f02475 stays as the single
+   hot/LIVE signal (it is the match HUD's live colour on the landing too). */
+
+/* ---- hero artwork: slow Ken Burns drift keeps the banner alive ---- */
+.hero-kenburns {
+  animation: hero-kb 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-kb {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.08) translate3d(-10px, 8px, 0); }
+}
+
+/* ---- bouncing ball accent in the hero ---- */
+.hero-ball {
+  animation: hero-ball-bounce 1.6s cubic-bezier(0.5, 0.05, 1, 0.5) infinite alternate;
+}
+.hero-ball-core {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 28%, #ffffff 0 18%, #f8fafc 40%, #dbe4f0 100%);
+  box-shadow:
+    inset -4px -6px 0 rgba(15, 23, 42, 0.14),
+    0 0 0 3px rgba(7, 244, 104, 0.28),
+    0 10px 18px rgba(0, 0, 0, 0.5);
+}
+@keyframes hero-ball-bounce {
+  from { transform: translateY(0) scaleX(1); }
+  70%  { transform: translateY(-26px) scaleX(0.98); }
+  to   { transform: translateY(-34px) scaleX(0.96); }
+}
+
+/* ---- ON THE TURF NOW strip — flat hairline band, pink LIVE dot ---- */
+.live-strip {
+  background: rgba(12, 12, 12, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.live-strip-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #f02475;
+}
+.live-strip-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #f02475;
+  animation: live-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---- earlier-today chips ---- */
+.past-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.28rem 0.7rem;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(231, 231, 227, 0.5);
+}
+
+/* ---- slot card micro-interactions ---- */
+.slot-card {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.slot-live:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+}
+.slot-live:active {
+  transform: scale(0.97);
+}
+.slot-sel {
+  transform: scale(1.02);
+}
+
+/* ---- maintenance hatch on blocked slots ---- */
+.slot-blocked {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 7px,
+    rgba(255, 255, 255, 0.04) 7px 9px
+  );
+}
+
+/* ---- date scroller snap ---- */
+.date-scroll {
+  scroll-snap-type: x proximity;
+}
+.date-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* ---- sticky booking rail (desktop) ---- */
+.rail {
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* ============================================================
+   Reserve & Pay — popup dialog, FC27 edition. A near-black
+   navy panel (#171a29 + hairline) holding the dark match-ticket
+   order stub (green framed, like the FC27 featured-news card) on
+   the left and dark form panels on the right. Green flat CTA
+   (dark label), pink hold bar when hot — flat solids + hairlines.
+   Mobile: bottom sheet with a sticky pay bar.
+   ============================================================ */
+.co-room {
+  background: rgba(4, 4, 4, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+/* the dialog panel — dark mega-frame, 4px radius (FC27) */
+.co-pop {
+  background: var(--fc-header, #171a29);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+}
+@media (min-width: 640px) {
+  .co-pop { border-radius: 4px; }
+}
+
+/* dialog header strip */
+.co-pop-head {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(12, 12, 12, 0.55);
+}
+@media (min-width: 640px) {
+  .co-pop-head { padding: 0.9rem 1.5rem; }
+}
+.co-title {
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.02rem;
+  color: var(--fc-ink, #e7e7e3);
+  text-align: center;
+  white-space: nowrap;
+  min-width: 0;
+}
+.co-title span { color: var(--fc-green, #07f468); }
+/* narrow phones: icon-only back, slightly smaller title — the header row
+   (back + title + clock) must fit a 360px viewport with no overflow */
+@media (max-width: 479px) {
+  .co-back-label { display: none; }
+  .co-back { padding: 0 0.55rem; }
+  .co-title { font-size: 0.88rem; }
+}
+.co-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2.2rem;
+  padding: 0 0.85rem 0 0.55rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--fc-ink-dim, #afafaf);
+  font-family: "ElectronicArtsText", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.co-back:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--fc-green, #07f468);
+  border-color: rgba(7, 244, 104, 0.4);
+}
+.co-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.32rem 0.7rem;
+  border-radius: 4px;
+  background: var(--fc-green, #07f468);
+  color: var(--fc-black, #0c0c0c);
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.co-clock-hot {
+  background: #f02475;
+  color: #ffffff;
+}
+
+/* ---------- two-column body ---------- */
+.co-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .co-page {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 1rem;
+  }
+}
+.co-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+/* LEFT — match ticket, FC27 edition: near-black face with the signature
+   green frame (the featured-news-card treatment on ea.com/fc27), punched
+   perforation, darker stub carrying the fake barcode + the total. */
+.co-ticket {
+  border-radius: 4px;
+  background: rgba(12, 12, 12, 0.92);
+  border: 1px solid rgba(7, 244, 104, 0.55);
+  color: var(--fc-ink, #e7e7e3);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.co-ticket-top { padding: 1.05rem 1.1rem 0.5rem; }
+.co-ticket-stub { padding: 0.6rem 1.1rem 1.05rem; background: rgba(0, 0, 0, 0.5); }
+
+/* perforation between face and stub — dashed tear + punched holes that read
+   as cut-outs of the dark popup surface behind */
+.co-perf {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.28);
+  margin: 0.55rem 0 0.45rem;
+}
+.co-perf-dot {
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--fc-header, #171a29);
+}
+.co-perf-dot:first-child { left: -10px; }
+.co-perf-dot:last-child { right: -10px; }
+
+/* RIGHT — dark form panel */
+.co-light {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+/* kickers — FC27 condensed caps labels */
+.co-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.co-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: cruyffsansregular, "ElectronicArtsText", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--fc-ink-dim, #afafaf);
+}
+.co-kicker svg { color: var(--fc-green, #07f468); }
+
+.co-ref {
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--fc-green, #07f468);
+  background: rgba(7, 244, 104, 0.12);
+  border: 1px solid rgba(7, 244, 104, 0.3);
+  border-radius: 3px;
+  padding: 0.16rem 0.55rem;
+}
+
+.co-date {
+  margin-top: 0.45rem;
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1.02rem;
+  color: var(--fc-ink, #e7e7e3);
+}
+.co-slotlist {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.co-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.65rem;
+}
+.co-slot-ic {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 3px;
+  background: rgba(7, 244, 104, 0.14);
+  color: var(--fc-green, #07f468);
+  flex-shrink: 0;
+}
+.co-slot-time {
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--fc-ink, #e7e7e3);
+  font-variant-numeric: tabular-nums;
+}
+.co-slot-dur {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--fc-ink-faint, #8c8d8a);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+}
+.co-slot-price {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--fc-ink, #e7e7e3);
+  font-variant-numeric: tabular-nums;
+}
+/* fake barcode + total on the darker counterfoil */
+.co-barcode {
+  height: 34px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(231, 231, 227, 0.85) 0 2px, transparent 2px 4px,
+    rgba(231, 231, 227, 0.85) 4px 7px, transparent 7px 8px,
+    rgba(231, 231, 227, 0.85) 8px 9px, transparent 9px 13px,
+    rgba(231, 231, 227, 0.85) 13px 16px, transparent 16px 17px,
+    rgba(231, 231, 227, 0.85) 17px 18px, transparent 18px 22px,
+    rgba(231, 231, 227, 0.85) 22px 25px, transparent 25px 26px,
+    rgba(231, 231, 227, 0.85) 26px 27px, transparent 27px 31px
+  );
+  opacity: 0.8;
+}
+.co-total {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--fc-ink-faint, #8c8d8a);
+}
+.co-total b {
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--fc-green, #07f468);
+  font-variant-numeric: tabular-nums;
+}
+
+/* hold-to-pay — press & hold fills the pill while payment confirms */
+.co-hold {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.co-hold-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.co-hold-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.co-hold-on { background: #dd1a67; }
+.co-hold-confirming { background: var(--fc-black, #0c0c0c); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45); }
+
+/* hold banner — flat signature green (hot: solid pink) */
+.co-holdbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-radius: 4px;
+  background: var(--fc-green, #07f468);
+  box-shadow: 0 12px 26px rgba(7, 244, 104, 0.22);
+  padding: 0.8rem 1rem;
+  color: var(--fc-black, #0c0c0c);
+}
+.co-holdbar-l { min-width: 0; }
+.co-holdbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: cruyffsansregular, "ElectronicArtsText", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--fc-black, #0c0c0c);
+}
+.co-holdbar p {
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(12, 12, 12, 0.68);
+  line-height: 1.45;
+}
+.co-count {
+  flex-shrink: 0;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--fc-black, #0c0c0c);
+  font-variant-numeric: tabular-nums;
+}
+.co-holdbar-hot {
+  background: #f02475;
+  box-shadow: 0 12px 26px rgba(240, 36, 117, 0.35);
+}
+.co-holdbar-hot .co-holdbar-title { color: #ffffff; }
+.co-holdbar-hot p { color: rgba(255, 255, 255, 0.82); }
+.co-holdbar-hot .co-count { color: #ffffff; }
+
+/* fields — dark inputs with hairline, green focus */
+.co-fields {
+  margin-top: 0.55rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+@media (min-width: 480px) {
+  .co-fields { grid-template-columns: 1fr 1fr; }
+}
+.co-input {
+  height: 2.75rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: var(--fc-ink, #e7e7e3) !important;
+  font-weight: 700;
+}
+.co-input::placeholder { color: var(--fc-ink-faint, #8c8d8a); }
+.co-input:focus {
+  border-color: var(--fc-green, #07f468) !important;
+  box-shadow: 0 0 0 3px rgba(7, 244, 104, 0.18) !important;
+}
+
+/* pay-method tiles — dark tiles, brand chip + label */
+.co-methods {
+  margin-top: 0.55rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.co-m {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  height: 4.3rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.co-m:hover {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.co-m-on {
+  opacity: 1;
+  border-color: var(--fc-green, #07f468) !important;
+  background: rgba(7, 244, 104, 0.07);
+}
+.co-m-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.co-m-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--fc-ink, #e7e7e3);
+}
+
+/* payment plan — two dark option cards, green selection */
+.co-plans {
+  margin-top: 0.55rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.co-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.18rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.co-plan:hover { border-color: rgba(255, 255, 255, 0.3); }
+.co-plan-on {
+  border-color: var(--fc-green, #07f468) !important;
+  background: rgba(7, 244, 104, 0.07);
+}
+.co-plan-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--fc-ink-dim, #afafaf);
+}
+.co-plan-on .co-plan-name { color: var(--fc-green, #07f468); }
+.co-plan-amt {
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--fc-ink, #e7e7e3);
+  font-variant-numeric: tabular-nums;
+}
+.co-plan-sub {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--fc-ink-faint, #8c8d8a);
+}
+
+/* CTA — flat signature green fill, dark label (EA "Buy now") */
+.co-cta {
+  height: 3.1rem;
+  border-radius: 4px;
+  background: var(--fc-green, #07f468);
+  color: var(--fc-black, #0c0c0c);
+  border: 1px solid var(--fc-green, #07f468);
+  font-family: "ElectronicArtsText", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.co-cta:active:not(:disabled) { transform: scale(0.98); }
+.co-cta:disabled { opacity: 0.5; cursor: default; }
+.co-cta:hover:not(:disabled) { background: var(--fc-green-hover, #0ab751); border-color: var(--fc-green-hover, #0ab751); }
+.co-cancel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--fc-ink-faint, #8c8d8a);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: fit-content;
+}
+.co-cancel:hover { color: var(--fc-green, #07f468); }
+
+@media (max-width: 380px) {
+  .co-title { font-size: 0.84rem; }
+  .co-methods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .co-plans { grid-template-columns: 1fr; }
+}
+
+/* ==== GOAL! celebration — ball into the net (fixed 240x120 stage) ==== */
+.goal-burst {
+  position: relative;
+  width: 240px;
+  height: 120px;
+  margin: 0 auto;
+  background: rgba(12, 12, 12, 0.92);
+  border-radius: 4px;
+  border: 1px solid rgba(7, 244, 104, 0.45);
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+.goal-pitch {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--fc-green, #07f468);
+}
+.goal-net {
+  position: absolute;
+  right: 0;
+  top: 6px;
+  height: 92px;
+  width: auto;
+}
+.goal-ball-wrap {
+  position: absolute;
+  left: 8px;
+  top: 44px;
+  z-index: 2;
+}
+.goal-ball {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.45));
+}
+.goal-word {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  z-index: 1;
+  font-family: cruyffsansexpanded, "ElectronicArtsText", sans-serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--fc-green, #07f468);
+  letter-spacing: 0.01em;
+}
+.goal-ring {
+  position: absolute;
+  left: 148px;
+  top: 37px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 3px solid var(--fc-green, #07f468);
+}
+.goal-mini {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid var(--fc-black, #0c0c0c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-burst { transform: none; }
+  .co-room, .co-pop { transition: none !important; animation: none !important; }
+}
+
+/* ==== redesigned slot ticket cards — FC27 edition ==== */
+
+/* status accent rail on the card's left edge */
+.slot-rail {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 0 999px 999px 0;
+  pointer-events: none;
+}
+.slot-rail-live {
+  background: var(--fc-green, #07f468);
+  animation: rail-glow 2.6s ease-in-out infinite;
+}
+@keyframes rail-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+    box-shadow: none;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(7, 244, 104, 0.55);
+  }
+}
+
+/* shine sweep on hover (bookable cards) */
+.slot-shine {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.12) 46%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.slot-card:hover .slot-shine {
+  transform: translateX(130%);
+}
+
+/* day-position timeline track */
+.slot-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* rubber stamp for sold-out / played cards */
+.slot-stamp {
+  display: inline-block;
+  transform: rotate(-6deg);
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  padding: 2px 9px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+/* diagonal hatch for booked / past cards */
+.slot-gone {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.035) 0 7px,
+    transparent 7px 14px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-rail-live {
+    animation: none !important;
+  }
+  .slot-shine {
+    display: none !important;
+  }
+}

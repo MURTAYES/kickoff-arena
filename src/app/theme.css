@@ -1,0 +1,181 @@
+/* ============================================================
+   KickOff Arena — "MATCHDAY NOIR" design system
+   Extracted from the EA SPORTS FC 27 official-site reference:
+   • near-black navy canvas   #0a0e18
+   • navy card surfaces       #10182b (raised #161f33)
+   • neon lime accent         #a4da2e (CTAs / eyebrows / live states)
+   • hot pink signal          #f02475 (LIVE / hold timers / urgent)
+   • white ink                #f2f5fb, muted steel #8fa2c9
+   • hairline borders         #222c44 — flat surfaces, hairlines, no mega-shadows
+   Display type: Anton (condensed poster caps — EA headline voice)
+   Body/UI:      Nunito (rounded geometric, unchanged)
+   Mono:         Geist Mono (clocks, refs, money)
+
+   Full spec: /home/z/my-project/design.md — every visual decision
+   must trace back there.
+
+   NOTE: in this dev sandbox the globals.css chunk is served from
+   a stale compile, so every token override lives in THIS file —
+   imported after globals.css so the cascade resolves to these
+   values across all shadcn/ui components.
+   ============================================================ */
+
+:root {
+  --radius: 0.75rem;
+
+  /* canvas + ink */
+  --background: #0a0e18;
+  --foreground: #f2f5fb;
+
+  --card: #10182b;
+  --card-foreground: #f2f5fb;
+  --popover: #121a2e;
+  --popover-foreground: #f2f5fb;
+
+  /* primary action = neon lime fill with DARK label (EA "Buy now") */
+  --primary: #a4da2e;
+  --primary-foreground: #0a0e18;
+
+  /* secondary = raised navy surface */
+  --secondary: #1a2338;
+  --secondary-foreground: #f2f5fb;
+  --muted: #131b2d;
+  --muted-foreground: #8fa2c9;
+  --accent: #1c2740;
+  --accent-foreground: #f2f5fb;
+
+  --destructive: #e5484d;
+  --border: #222c44;
+  --input: #1a2338;
+  --ring: #a4da2e;
+
+  /* charts: lime + pink + azure + navy + amber (dark-tuned) */
+  --chart-1: #a4da2e;
+  --chart-2: #f02475;
+  --chart-3: #1b7fee;
+  --chart-4: #5d6c92;
+  --chart-5: #f59e0b;
+
+  --sidebar: #0d1322;
+  --sidebar-foreground: #f2f5fb;
+  --sidebar-primary: #a4da2e;
+  --sidebar-primary-foreground: #0a0e18;
+  --sidebar-accent: #1a2338;
+  --sidebar-accent-foreground: #f2f5fb;
+  --sidebar-border: #222c44;
+  --sidebar-ring: #a4da2e;
+}
+
+body {
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* Anton display face — condensed poster caps for hero + section titles.
+   Tight leading + slight tracking = the EA broadcast-graphics voice. */
+.font-display {
+  font-family: var(--font-display), var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  font-weight: 400; /* Anton ships a single ultra-condensed weight */
+}
+
+/* ---------- eyebrow — EA signature "▍ LABEL" section kicker ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a4da2e;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: #a4da2e;
+  flex-shrink: 0;
+}
+.eyebrow-pink { color: #f02475; }
+.eyebrow-pink::before { background: #f02475; }
+
+/* ---------- signature surfaces ---------- */
+
+/* floating overlay surface (dock bar, popups) — the ONLY place shadows live */
+.card-soft {
+  background: #10182b;
+  border: 1px solid #222c44;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* raised navy panel (was vivid lime panel) */
+.panel-lime {
+  background: linear-gradient(160deg, #a4da2e 0%, #8fc81c 60%, #7dbb14 100%);
+  color: #0a0e18;
+  border-radius: 1.25rem;
+}
+
+/* deep navy panel — now blends with the canvas + hairline */
+.panel-navy {
+  background: rgba(16, 24, 43, 0.97);
+  border: 1px solid #2a3550;
+  color: #f2f5fb;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ghost / outline display text — EA uses solid type, but the outline
+   treatment survives as a subtle detail on dark canvas */
+.text-ghost {
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(242, 245, 251, 0.85);
+  text-shadow: none;
+}
+.text-ghost-ink {
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgba(164, 218, 46, 0.75);
+  text-shadow: none;
+}
+
+/* accent glows — reserved for the ONE hero CTA per page */
+.glow-pink {
+  box-shadow: 0 10px 26px rgba(240, 36, 117, 0.42);
+}
+.glow-lime {
+  box-shadow: 0 10px 26px rgba(125, 206, 10, 0.35);
+}
+.glow-blue {
+  box-shadow: 0 10px 26px rgba(27, 127, 238, 0.4);
+}
+
+/* soft lime light-source in the dark hero (the one allowed glow) */
+.hero-glow {
+  background: radial-gradient(58% 52% at 68% 8%, rgba(125, 206, 10, 0.14), transparent 70%);
+}
+
+/* ---------- geometric shards (EA faceted polygons) ---------- */
+.shard {
+  position: absolute;
+  pointer-events: none;
+}
+.shard-lime {
+  background: linear-gradient(115deg, rgba(164, 218, 46, 0.9), rgba(125, 206, 10, 0.55) 55%, rgba(94, 163, 7, 0.3));
+  clip-path: polygon(0 0, 100% 14%, 72% 100%, 0 84%);
+}
+.shard-pink {
+  background: linear-gradient(115deg, rgba(240, 36, 117, 0.75), rgba(240, 36, 117, 0.25));
+  clip-path: polygon(0 0, 100% 14%, 72% 100%, 0 84%);
+}
+
+/* dark scrollbar rails */
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #2a3550;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3a4766;
+}
