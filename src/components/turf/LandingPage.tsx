@@ -125,7 +125,6 @@ const STEPS = [
     alt: "Hand holding a phone with the KickOff Arena slot picker over a floodlit turf",
     title: "Pick your slot",
     chip: "~ 10 seconds",
-    body: "Scroll the date strip, choose 60 or 90 minutes, and watch live prices for every slot of the day — discounts and surge badges included.",
   },
   {
     n: "02",
@@ -134,7 +133,6 @@ const STEPS = [
     alt: "Referee stopwatch and a ball on the turf — the 7-minute hold",
     title: "Hold it for 7 minutes",
     chip: "7-min hold",
-    body: "Tap Book Now and your slots are instantly reserved. A countdown shows exactly how long they stay yours while you check out.",
   },
   {
     n: "03",
@@ -143,7 +141,6 @@ const STEPS = [
     alt: "Phone showing the entry pass QR code at the venue gate",
     title: "Pay & play",
     chip: "Instant pass",
-    body: "bKash, Nagad or card — in full or 30% advance. Your entry pass appears on screen with a booking reference. Show it at the gate.",
   },
 ];
 
@@ -289,14 +286,6 @@ export default function LandingPage({
           <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 pb-20 pt-28 sm:px-6 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] lg:gap-10 lg:pt-32">
             {/* ---- copy column — parallax on scroll ---- */}
             <motion.div style={{ y: heroYCopy, opacity: heroFade }} className="flex flex-col items-start text-left">
-              <motion.p
-                initial={{ opacity: 0, x: -14 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.05 }}
-                className="fc-eyebrow"
-              >
-                Floodlit 5-a-side · Uttara, Dhaka
-              </motion.p>
               {/* headline — word-by-word spring entrance, Cruyff expanded caps */}
               <h1 className="fc-display mt-5 text-[13vw] text-white sm:text-5xl lg:text-[4rem]">
                 {[
@@ -332,9 +321,7 @@ export default function LandingPage({
                 transition={{ duration: 0.6, delay: 0.55, ease: "easeOut" }}
                 className="mt-6 max-w-lg text-pretty text-base leading-[1.45] text-[#AFAFAF]"
               >
-                One ball, five friends, ninety minutes under the lights —
-                the way the game was always meant to be played. Book your
-                slot in 60 seconds, hold it free for 7, pay by bKash.
+                Book in 60 seconds, hold free for 7, pay by bKash.
               </motion.p>
 
               {/* CTA row — flat green solid + outline (FC27 buttons) */}
@@ -434,14 +421,13 @@ export default function LandingPage({
             <SectionHeading
               kicker="How it works"
               title="Three gates, then the pitch."
-              sub="Walk the tunnel — pick, hold, pay. No accounts anywhere in the flow, about 60 seconds end to end."
             />
           </div>
 
           <div className="relative mx-auto mt-14 max-w-6xl">
             <motion.div style={{ y: howGatesYs }}>
               <div className="grid gap-5 md:grid-cols-3">
-                {STEPS.map(({ n, icon: Icon, img, alt, title, body, chip }, i) => (
+                {STEPS.map(({ n, icon: Icon, img, alt, title, chip }, i) => (
                   <motion.div
                     key={n}
                     initial={{ opacity: 0, y: 46 }}
@@ -470,7 +456,6 @@ export default function LandingPage({
                         <Icon className="h-[18px] w-[18px] shrink-0 text-[#07F468]" aria-hidden="true" />
                         {title}
                       </h3>
-                      <p className="mt-3 text-[13.5px] leading-[1.5] text-[#AFAFAF]">{body}</p>
                       <span className="fc-head mt-4 inline-flex items-center gap-1.5 rounded-[4px] border border-white/15 px-3 py-1.5 text-[11px] text-[#07F468]">
                         <Timer className="h-3.5 w-3.5" aria-hidden="true" /> {chip}
                       </span>
@@ -513,9 +498,6 @@ export default function LandingPage({
                 <br />
                 Zero sign-ups.
               </h3>
-              <p className="mt-4 text-[15px] leading-[1.45] text-[#E7E7E3]/85">
-                The whole journey on one screen — this is exactly what your thumb will do on booking night.
-              </p>
               <div className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start">
                 {[
                   ["01", "Pick"],
@@ -595,7 +577,6 @@ export default function LandingPage({
               >
                 <Zap className="h-5 w-5 text-[#07F468]" /> Book a slot now
               </motion.button>
-              <span className="fc-head text-[12px] text-[#0C0C0C]/70">Open 6 AM – 11 PM, every day</span>
             </div>
           </motion.div>
         </section>
